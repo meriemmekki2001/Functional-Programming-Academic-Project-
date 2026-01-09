@@ -3,4 +3,6 @@ models/
 results/
 target/
 project/
-EDA/
+.ipynb_checkpoints/
+
+
