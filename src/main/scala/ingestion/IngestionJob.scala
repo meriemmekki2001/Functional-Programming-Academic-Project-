@@ -17,30 +17,50 @@ object IngestionJob {
 
     val rowCount = df.count()
 
-
+    
     val file = new File(previewFile)
     val pw = new PrintWriter(file)
 
     
     pw.println(s"Ingestion successful!")
     pw.println(s"Number of rows ingested: $rowCount")
-    pw.println(s"\nPreview of first 5 rows:")
+    pw.println()
 
-  
+    
+    pw.println("Columns and datatypes:")
+    df.dtypes.foreach { case (name, dtype) =>
+      pw.println(s"$name: $dtype")
+    }
+    pw.println("\nPreview of first 5 rows:")
+
+    
     val rows = df.take(5)
 
+    
+    val headers = df.columns
+    val colWidths = headers.map(_.length)
 
-    val headers = df.columns.mkString(" | ")
-    pw.println(headers)
-    pw.println("-" * headers.length)
+    
+    val widths = headers.zipWithIndex.map { case (col, idx) =>
+      val maxRowLen = rows.map(row => Option(row(idx)).getOrElse("null").toString.length).max
+      math.max(col.length, maxRowLen)
+    }
 
- 
-    rows.foreach { row =>
-      val line = row.toSeq.map {
-        case null => "null"
-        case v => v.toString
+    
+    def formatRow(row: Seq[Any]): String = {
+      row.zip(widths).map { case (v, w) =>
+        val str = Option(v).getOrElse("null").toString
+        str.padTo(w, ' ')
       }.mkString(" | ")
-      pw.println(line)
+    }
+
+  
+    pw.println(formatRow(headers))
+    pw.println(widths.map("-" * _).mkString("-+-"))
+
+    
+    rows.foreach { row =>
+      pw.println(formatRow(row.toSeq))
     }
 
     pw.close()
