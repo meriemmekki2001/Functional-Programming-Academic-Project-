@@ -7,7 +7,7 @@ object AnalyticsJob {
 
   def run(spark: SparkSession, inputPath: String, outputPath: String): Unit = {
 
-    // 1️ Load dataset
+    //  Load dataset
     val df = spark.read
       .option("header", "true")
       .option("inferSchema", "true")
@@ -20,7 +20,7 @@ object AnalyticsJob {
 
     df.cache() 
 
-    // 2 Station-level exposure per year
+    // Station-level exposure per year
     val stationStats = df.groupBy("year", "Station code")
       .agg(
         avg("PM25").alias("avg_PM25"),
