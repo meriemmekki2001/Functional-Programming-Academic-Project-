@@ -4,7 +4,7 @@ import org.apache.log4j.{Level, Logger}
 import cleaning.CleaningJob
 import features.FeatureEngineeringJob
 import analytics.AnalyticsJob
-// import training.TrainingJob
+import training.TrainingJob
 // import evaluation.EvaluationJob
 
 
@@ -26,7 +26,7 @@ object Main {
       case "cleaning"  => CleaningJob.run(spark)
       case "features"  => FeatureEngineeringJob.run(spark)
       case "analytics"  => AnalyticsJob.run(spark)
-      // case "training"  => TrainingJob.run(spark)
+      case "training"  => TrainingJob.run(spark)
       // case "eval"      => EvaluationJob.run(spark)
       case other =>
         throw new IllegalArgumentException(s"Unknown phase: $other")
