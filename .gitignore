@@ -1,5 +1,8 @@
 data/
 models/
+models_2017_only/
+models_2018_only/
+models_2019_only/
 results/
 target/
 project/

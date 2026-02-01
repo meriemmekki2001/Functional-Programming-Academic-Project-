@@ -72,9 +72,9 @@ object FeatureEngineeringJob {
     // =============================
     //  Drop unnecessary columns
     // =============================
-    val final2017 = df2017.drop("hour", "month", "Measurement date")
-    val final2018 = df2018.drop("hour", "month", "Measurement date")
-    val final2019 = df2019.drop("hour", "month", "Measurement date")
+    val final2017 = df2017.drop("hour", "month", "Measurement date","day_of_year")
+    val final2018 = df2018.drop("hour", "month", "Measurement date","day_of_year")
+    val final2019 = df2019.drop("hour", "month", "Measurement date","day_of_year")
 
     // =============================
     //  Save results
